@@ -4,4 +4,5 @@ If you found an error or want to make an improvement to the documentation, you c
 
 The docs in this repository are automatically built and uploaded to https://docs.webhook.site.
 
-The documentation files in this repository are licensed under the MIT License as described in [LICENSE.md](https://github.com/webhooksite/docs/blob/master/LICENSE).
+The documentation files in this repository are
+ licensed under the MIT License as described in [LICENSE.md](https://github.com/webhooksite/docs/blob/master/LICENSE).
