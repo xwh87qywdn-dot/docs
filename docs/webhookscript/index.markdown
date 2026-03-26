@@ -71,7 +71,7 @@ The shortcuts are available when the editor is focused.
 
 Below the editor is the "debug panel" containing data relating to the current and previous actions:
 
-* **Debug outputs** shows the outputs of all the actions, with the current action being edited or created marked in blue.
+* **Debug outputs** shows the outputs of all the actions, with the current action being edited or created marked in blue. Use [`echo()`](/webhookscript/functions/general.html#echostring-string), [`dump()`](/webhookscript/functions/general.html#dumpany-value), or [`dd()`](/webhookscript/functions/general.html#ddany-value) in your script to print function return values and other data here.
 
 * **Response** shows details of the response of the URL formatted in JSON.
 

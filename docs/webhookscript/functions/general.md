@@ -50,13 +50,49 @@ Read more about functions in the [reference](/webhookscript/reference.html#funct
 
 Adds `string` to script debug output.
 
-### dd(...***any*** value)
+When running or testing a script (using the `Alt-R` shortcut in the editor), the output of `echo()` is shown in the **Debug Panel**. Use it to print the return value of any function call.
 
-Stops Custom Action execution and adds `value` to script debug output.
+```javascript
+echo('Hello, World!') // Hello, World!
+
+echo(string_format('Result: %s', 42)) // Result: 42
+
+data = json_decode('{"name": "John", "score": 99}')
+echo(data['name']) // John
+echo(data['score']) // 99
+```
+
+Multiple arguments are joined with a space:
+
+```javascript
+echo('pi is approximately', 3.14159) // pi is approximately 3.14159
+```
 
 ### dump(...***any*** value)
 
-Adds `value` as a decoded string to script debug output.
+Adds `value` as a decoded string to script debug output. Useful for inspecting arrays or complex values returned by functions.
+
+```javascript
+arr = json_decode('[1, 2, 3]')
+dump(arr)
+// [
+//     0: 1,
+//     1: 2,
+//     2: 3
+// ]
+
+dump(now()) // (string) 2024-01-01T12:00:00+00:00
+```
+
+### dd(...***any*** value)
+
+Stops Custom Action execution and adds `value` to script debug output. Useful for inspecting a value at a specific point in the script without executing the rest of the code.
+
+```javascript
+result = hash('hello', 'md5')
+dd(result) // 5d41402abc4b2a76b9719d911017c592 — execution stops here
+echo('this line is never reached')
+```
 
 ## Types
 
