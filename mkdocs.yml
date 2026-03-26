@@ -61,6 +61,7 @@ nav:
     - Jobs: jobs.md
     - News: news.markdown
     - Open Source: open-source.markdown
+    - Security Hardening: security.md
     - Basic, Pro & Enterprise: pro.markdown  
     - CLI: cli.md
     - Databases: database.md

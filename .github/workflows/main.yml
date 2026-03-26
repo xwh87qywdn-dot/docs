@@ -6,14 +6,20 @@ on:
 jobs:
   build-mkdocs:
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
     steps:
       - name: checkout
-        uses: actions/checkout@v2
+        uses: actions/checkout@v4
         with:
-           fetch-depth: 0
-      - name: mkdocs
-        uses: mhausenblas/mkdocs-deploy-gh-pages@1.26
+          fetch-depth: 0
+      - name: setup python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.x'
+      - name: install dependencies
+        run: pip install mkdocs-material==9.5.18 -r requirements.txt
+      - name: deploy mkdocs
+        run: mkdocs gh-deploy --force --clean
         env:
-           REQUIREMENTS: requirements.txt
-           CUSTOM_DOMAIN: docs.webhook.site
-           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
