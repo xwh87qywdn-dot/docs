@@ -58,6 +58,7 @@ nav:
 
   - General:
     - FAQ: index.md
+    - Operations Toolkit: ops-toolkit.md
     - Jobs: jobs.md
     - News: news.markdown
     - Open Source: open-source.markdown
