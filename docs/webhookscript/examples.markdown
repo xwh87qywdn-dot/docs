@@ -8,7 +8,52 @@ parent: WebhookScript
 
 !!! info 
     Do you have a nice example to share with other users? Or looking for even more examples? Take a look at the WebhookScript example repository, and make a pull request if you want to contribute: [Webhook.site Script Repository](https://github.com/webhooksite/scripts)
-	
+
+## Running functions with output
+
+Use `echo()`, `dump()`, or `dd()` to view the return values of functions in the Debug Panel. Press `Alt-R` in the editor to run the script and see results immediately.
+
+The following example calls several built-in functions and prints their results so they appear in the debug output:
+
+```javascript
+// String functions
+greeting = string_format('Hello, %s!', 'World')
+echo(greeting) // Hello, World!
+
+// Math functions
+echo(abs(-42))     // 42
+echo(ceil(4.2))    // 5
+echo(floor(4.8))   // 4
+
+// Hash a value and display it
+echo(hash('webhook', 'md5')) // 43c8b74a278cc4cdb5c70d4e9c0ee6cf
+
+// Date functions
+echo(now())  // Current date/time as ISO 8601 string
+
+// Array functions
+numbers = [3, 1, 4, 1, 5, 9, 2, 6]
+sorted = array_sort(numbers)
+dump(sorted)
+// [
+//     0: 1,
+//     1: 1,
+//     2: 2,
+//     3: 3,
+//     4: 4,
+//     5: 5,
+//     6: 6,
+//     7: 9
+// ]
+
+// JSON encode and display an array
+data = ['name': 'Alice', 'score': 100]
+echo(json_encode(data))
+// {"name":"Alice","score":100}
+```
+
+All `echo()` output appears in the **Debug outputs** tab of the Debug Panel after running the script.
+
 ## HMAC validation
 
 The following script uses the [hmac()](/webhookscript/functions/string.html#hmacstring-value-string-algo-string-secret-stringfalse) function and the `sha256` algorithm to verify a HMAC signature, which is commonly used to verify webhooks. In this example, the secret is `secret` and the signature comes from the incoming request's `x-signature` HTTP header.
