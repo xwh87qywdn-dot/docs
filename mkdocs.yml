@@ -67,6 +67,7 @@ nav:
     - Schedules: schedules.md
     - DNSHook: dnshook.md
     - Form Builder: form-builder.md
+    - Security Hardening: security-hardening.md
   - Custom Actions:
     - About Custom Actions: custom-actions.markdown
     - Variables: custom-actions/variables.md
